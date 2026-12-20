@@ -1,24 +1,35 @@
 # Practical 01: Basic Linux Commands & File Operations
 
-**Aim:** Execute basic Linux/Unix commands for system info, directory navigation, and file handling.
+## Aim
+To practice fundamental Linux/Unix shell commands for inspecting the system environment, navigating directories, and creating, viewing, copying, renaming, and deleting files.
 
 ## Commands Used
 
-| Command | Purpose |
-|---|---|
-| `pwd` | Print the current working directory |
-| `whoami` | Display the logged-in username |
-| `date` | Show the current system date and time |
-| `uname -a` | Print system and kernel information |
-| `ls`, `ls -lq`, `ls -la` | List directory contents (default, long/safe, and with hidden files) |
-| `mkdir -p` | Create directory path if it doesn't exist |
-| `cd` | Change working directory |
-| `touch` | Create an empty file |
-| `echo "..." > file` | Write text into a file using redirection |
-| `cat` | Display file contents |
-| `cp` | Copy a file |
-| `mv` | Move or rename a file |
-| `rm` | Delete a file |
+```bash
+# System & environment information
+pwd                                       # Print current working directory
+whoami                                    # Display current logged-in user
+date                                      # Show current system date and time
+uname -a                                  # Print kernel and system information
+
+# Directory listing
+ls                                        # List files in current directory
+ls -lq                                    # Long listing with non-graphic characters replaced by '?'
+ls -la                                    # Long listing including hidden files
+
+# Directory & file operations
+mkdir -p ~/NSECIT401P/Practical01         # Create directory (and parents if needed)
+cd ~/NSECIT401P/Practical01               # Change into the Practical01 directory
+touch introduction.txt                    # Create an empty file
+ls                                        # Verify file creation
+echo "Linux shell scripting laboratory" > introduction.txt  # Write text into the file
+cat introduction.txt                      # Display file contents
+cp introduction.txt introduction_backup.txt                 # Copy the file
+mv introduction_backup.txt copy_of_introduction.txt         # Rename the copied file
+ls -l                                     # Verify files and permissions in long format
+rm copy_of_introduction.txt               # Delete the renamed copy
+cd ..                                     # Move up to the parent directory
+```
 
 ## Terminal Output
 
@@ -61,6 +72,9 @@ root@localhost:~/NSECIT401P#
 
 ## Screenshot
 
-![Practical 01 Output](./output.png)
+![Practical 01 Output](./assets/output.png)
 
-**Result:** Executed basic system info, directory listing, and file management commands successfully.
+## Key Takeaways
+- Commands like `pwd`, `whoami`, `date`, and `uname -a` provide quick context about the active shell session and system.
+- `ls -la` reveals hidden dotfiles (such as `.bashrc` and `.profile`) along with permissions, ownership, size, and timestamps.
+- Core file management workflows can be completed directly from the terminal using `mkdir`, `cd`, `touch`, output redirection (`>`), `cat`, `cp`, `mv`, and `rm`.
