@@ -2,21 +2,14 @@
 
 Practical lab records and shell scripting exercises for **N-SECIT401P Linux/Unix Shell Scripting**.
 
+- **Name:** Arpit Ninawe
+- **USN:** IT25007
+
 ## Practicals Index
 
 | # | Practical Title | Folder | Status |
 |---|---|---|---|
 | 01 | Basic Linux Commands & File Operations | [Practical01](./Practical01/README.md) | Completed |
-| 02 | _TBD_ | [Practical02](./Practical02/) | Pending |
-| 03 | _TBD_ | [Practical03](./Practical03/) | Pending |
-| 04 | _TBD_ | [Practical04](./Practical04/) | Pending |
-| 05 | _TBD_ | [Practical05](./Practical05/) | Pending |
-| 06 | _TBD_ | [Practical06](./Practical06/) | Pending |
-| 07 | _TBD_ | [Practical07](./Practical07/) | Pending |
-| 08 | _TBD_ | [Practical08](./Practical08/) | Pending |
-| 09 | _TBD_ | [Practical09](./Practical09/) | Pending |
-| 10 | _TBD_ | [Practical10](./Practical10/) | Pending |
-| 11 | _TBD_ | [Practical11](./Practical11/) | Pending |
 
 ## Repository Structure
 
