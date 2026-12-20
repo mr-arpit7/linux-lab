@@ -1,37 +1,31 @@
-# Practical 01: Basic Linux Commands & File Operations
+# Practical 01
 
-## Aim
-To practice fundamental Linux/Unix shell commands for inspecting the system environment, navigating directories, and creating, viewing, copying, renaming, and deleting files.
+Basic Linux commands and file operations.
 
-## Commands Used
+## Commands
 
 ```bash
-# System & environment information
-pwd                                       # Print current working directory
-whoami                                    # Display current logged-in user
-date                                      # Show current system date and time
-uname -a                                  # Print kernel and system information
-
-# Directory listing
-ls                                        # List files in current directory
-ls -lq                                    # Long listing with non-graphic characters replaced by '?'
-ls -la                                    # Long listing including hidden files
-
-# Directory & file operations
-mkdir -p ~/NSECIT401P/Practical01         # Create directory (and parents if needed)
-cd ~/NSECIT401P/Practical01               # Change into the Practical01 directory
-touch introduction.txt                    # Create an empty file
-ls                                        # Verify file creation
-echo "Linux shell scripting laboratory" > introduction.txt  # Write text into the file
-cat introduction.txt                      # Display file contents
-cp introduction.txt introduction_backup.txt                 # Copy the file
-mv introduction_backup.txt copy_of_introduction.txt         # Rename the copied file
-ls -l                                     # Verify files and permissions in long format
-rm copy_of_introduction.txt               # Delete the renamed copy
-cd ..                                     # Move up to the parent directory
+pwd
+whoami
+date
+uname -a
+ls
+ls -lq
+ls -la
+mkdir -p ~/NSECIT401P/Practical01
+cd ~/NSECIT401P/Practical01
+touch introduction.txt
+ls
+echo "Linux shell scripting laboratory" > introduction.txt
+cat introduction.txt
+cp introduction.txt introduction_backup.txt
+mv introduction_backup.txt copy_of_introduction.txt
+ls -l
+rm copy_of_introduction.txt
+cd ..
 ```
 
-## Terminal Output
+## Output
 
 ```text
 root@localhost:~# pwd
@@ -72,9 +66,4 @@ root@localhost:~/NSECIT401P#
 
 ## Screenshot
 
-![Practical 01 Output](./assets/output.png)
-
-## Key Takeaways
-- Commands like `pwd`, `whoami`, `date`, and `uname -a` provide quick context about the active shell session and system.
-- `ls -la` reveals hidden dotfiles (such as `.bashrc` and `.profile`) along with permissions, ownership, size, and timestamps.
-- Core file management workflows can be completed directly from the terminal using `mkdir`, `cd`, `touch`, output redirection (`>`), `cat`, `cp`, `mv`, and `rm`.
+![output](./output.png)
