@@ -1,31 +1,26 @@
-# Practical 01
+# Practical 01: Basic Linux Commands & File Operations
 
-Basic Linux commands and file operations.
+**Aim:** Execute basic Linux/Unix commands for system info, directory navigation, and file handling.
 
-## Commands
+## Commands Used
 
-```bash
-pwd
-whoami
-date
-uname -a
-ls
-ls -lq
-ls -la
-mkdir -p ~/NSECIT401P/Practical01
-cd ~/NSECIT401P/Practical01
-touch introduction.txt
-ls
-echo "Linux shell scripting laboratory" > introduction.txt
-cat introduction.txt
-cp introduction.txt introduction_backup.txt
-mv introduction_backup.txt copy_of_introduction.txt
-ls -l
-rm copy_of_introduction.txt
-cd ..
-```
+| Command | Purpose |
+|---|---|
+| `pwd` | Print the current working directory |
+| `whoami` | Display the logged-in username |
+| `date` | Show the current system date and time |
+| `uname -a` | Print system and kernel information |
+| `ls`, `ls -lq`, `ls -la` | List directory contents (default, long/safe, and with hidden files) |
+| `mkdir -p` | Create directory path if it doesn't exist |
+| `cd` | Change working directory |
+| `touch` | Create an empty file |
+| `echo "..." > file` | Write text into a file using redirection |
+| `cat` | Display file contents |
+| `cp` | Copy a file |
+| `mv` | Move or rename a file |
+| `rm` | Delete a file |
 
-## Output
+## Terminal Output
 
 ```text
 root@localhost:~# pwd
@@ -66,4 +61,6 @@ root@localhost:~/NSECIT401P#
 
 ## Screenshot
 
-![output](./output.png)
+![Practical 01 Output](./output.png)
+
+**Result:** Executed basic system info, directory listing, and file management commands successfully.
