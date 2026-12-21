@@ -1,42 +1,80 @@
 # Practical 01: Pre-Lab: Explore the Linux Environment and Basic Commands
 
-| Module | Mapped CO(s) | Difficulty |
-|---|---|---|
-| Module I – Linux Ecosystem & Command Line Proficiency | CO1 | Basic |
+- **Course:** Linux/Unix Shell Scripting Lab (`N-SECIT401P`)
+- **Module:** Module I – Linux Ecosystem & Command Line Proficiency
+- **Mapped CO:** CO1
+- **Difficulty:** Basic
+- **Environment:** PRoot-Distro Linux (`aarch64`), Bash shell
 
 ## Aim
 To become familiar with the Linux terminal, shell environment, filesystem navigation, and essential commands for creating and managing files and directories.
 
-## Commands Used
+## Prerequisites & Requirements
+- Basic computer operation and familiarity with files and folders.
+- **Software / Tools:** Ubuntu/PRoot Linux, Bash terminal, and a text editor such as Nano.
 
+## Theory / Concept
+- **Shell & Kernel:** The shell accepts commands from the user and passes them to the operating system kernel to execute.
+- **Hierarchical Filesystem:** Linux organizes all files and directories under a single root directory (`/`).
+- **Command Syntax:** A Linux command generally follows the pattern `command [options] [arguments]`.
+- **Paths & Redirection:** Paths can be absolute (starting from `/`) or relative (to the current directory). Output redirection (`>`) writes command output directly into a file.
+
+## Procedure
+1. Open the Linux terminal.
+2. Display the current working directory (`pwd`), logged-in user (`whoami`), date/time (`date`), and system information (`uname -a`).
+3. List directory contents using `ls`, `ls -lq`, and `ls -la` to inspect both visible and hidden files.
+4. Create a dedicated practice directory (`~/NSECIT401P/Practical01`) and switch into it.
+5. Create an empty text file (`introduction.txt`) using `touch` and verify it with `ls`.
+6. Write `"Linux shell scripting laboratory"` into `introduction.txt` using `echo` redirection and view it using `cat`.
+7. Copy the file to `introduction_backup.txt`, rename the backup to `copy_of_introduction.txt`, and verify both files with `ls -l`.
+8. Remove the copied file (`copy_of_introduction.txt`) and move up one directory (`cd ..`).
+
+## Commands Executed
 ```bash
-# System & environment information
-pwd                                       # Print current working directory
-whoami                                    # Display current logged-in user
-date                                      # Show current system date and time
-uname -a                                  # Print kernel and system information
-
-# Directory listing
-ls                                        # List files in current directory
-ls -lq                                    # Long listing with non-graphic characters replaced by '?'
-ls -la                                    # Long listing including hidden files
-
-# Directory & file operations
-mkdir -p ~/NSECIT401P/Practical01         # Create directory (and parents if needed)
-cd ~/NSECIT401P/Practical01               # Change into the Practical01 directory
-touch introduction.txt                    # Create an empty file
-ls                                        # Verify file creation
-echo "Linux shell scripting laboratory" > introduction.txt  # Write text into the file
-cat introduction.txt                      # Display file contents
-cp introduction.txt introduction_backup.txt                 # Copy the file
-mv introduction_backup.txt copy_of_introduction.txt         # Rename the copied file
-ls -l                                     # Verify files and permissions in long format
-rm copy_of_introduction.txt               # Delete the renamed copy
-cd ..                                     # Move up to the parent directory
+pwd
+whoami
+date
+uname -a
+ls
+ls -lq
+ls -la
+mkdir -p ~/NSECIT401P/Practical01
+cd ~/NSECIT401P/Practical01
+touch introduction.txt
+ls
+echo "Linux shell scripting laboratory" > introduction.txt
+cat introduction.txt
+cp introduction.txt introduction_backup.txt
+mv introduction_backup.txt copy_of_introduction.txt
+ls -l
+rm copy_of_introduction.txt
+cd ..
 ```
 
-## Terminal Output
+## Observation (Command-Wise)
 
+| S. No. | Command Executed | Observation |
+| :--- | :--- | :--- |
+| 1 | `pwd` | Printed the current working directory: `/root`. |
+| 2 | `whoami` | Displayed the currently logged-in user: `root`. |
+| 3 | `date` | Showed the system date and time: `Thu Dec 17 06:26:57 UTC 2026`. |
+| 4 | `uname -a` | Displayed full kernel and architecture details (`Linux localhost 6.17.0-PRoot-Distro ... aarch64 GNU/Linux`). |
+| 5 | `ls` | Returned empty output because `/root` had no non-hidden files. |
+| 6 | `ls -lq` | Displayed `total 0`, confirming no visible files existed in `/root`. |
+| 7 | `ls -la` | Listed hidden dotfiles (`.bashrc`, `.profile`) along with `.`, `..`, permissions, ownership, sizes, and timestamps. |
+| 8 | `mkdir -p ~/NSECIT401P/Practical01` | Created the dedicated `Practical01` directory and its parent folder `NSECIT401P`. |
+| 9 | `cd ~/NSECIT401P/Practical01` | Changed the working directory to `~/NSECIT401P/Practical01`. |
+| 10 | `touch introduction.txt` | Created an empty text file named `introduction.txt`. |
+| 11 | `ls` | Confirmed `introduction.txt` was present in the directory. |
+| 12 | `echo "Linux shell scripting laboratory" > introduction.txt` | Wrote the text line into `introduction.txt` using output redirection (`>`). |
+| 13 | `cat introduction.txt` | Printed the file contents: `Linux shell scripting laboratory`. |
+| 14 | `cp introduction.txt introduction_backup.txt` | Created a duplicate file named `introduction_backup.txt`. |
+| 15 | `mv introduction_backup.txt copy_of_introduction.txt` | Renamed `introduction_backup.txt` to `copy_of_introduction.txt`. |
+| 16 | `ls -l` | Listed both files with identical size (`33` bytes) and permissions (`-rw-r--r--`). |
+| 17 | `rm copy_of_introduction.txt` | Permanently deleted the practice copy `copy_of_introduction.txt`. |
+| 18 | `cd ..` | Moved up to the parent directory `~/NSECIT401P`. |
+
+## Terminal Output
 ```text
 root@localhost:~# pwd
 /root
@@ -74,51 +112,43 @@ root@localhost:~/NSECIT401P/Practical01# cd ..
 root@localhost:~/NSECIT401P#
 ```
 
-## Screenshot
+## Environment Note
+Executed in a PRoot-Distro ARM64 Linux environment using the Bash shell. Exact system details, timestamps, and hostname will vary across machines.
 
+## Output Screenshots
 ![Practical 01 Output](./assets/output.png)
 
-## Observation
-- System and user details were displayed successfully: current directory `/root`, user `root`, date/time `Thu Dec 17 06:26:57 UTC 2026`, and kernel `6.17.0-PRoot-Distro aarch64 GNU/Linux`.
-- Running `ls` and `ls -lq` returned no visible files in `/root`, whereas `ls -la` displayed hidden dotfiles (`.bashrc` and `.profile`) along with their permissions, ownership, sizes, and timestamps.
-- Inside `~/NSECIT401P/Practical01`, `introduction.txt` was created, populated with `"Linux shell scripting laboratory"`, verified with `cat`, copied to `introduction_backup.txt`, and renamed to `copy_of_introduction.txt`.
-- `ls -l` confirmed both files existed with identical 33-byte size and permissions `-rw-r--r--`.
-- `copy_of_introduction.txt` was deleted with `rm`, and `cd ..` returned to `~/NSECIT401P`. All outputs matched the expected behaviour from the lab manual.
-
 ## Conclusion
-Successfully explored the Linux shell environment, system information utilities, and filesystem navigation commands. Gained hands-on experience creating, viewing, copying, renaming, and safely removing files and directories inside a dedicated practice folder (`CO1` achieved).
+Successfully explored the Linux terminal, checked system and user information, navigated the filesystem, and performed core file and directory operations (`mkdir`, `cd`, `touch`, `echo`, `cat`, `cp`, `mv`, `rm`) inside a dedicated practice directory.
 
-## Discussion Questions & Answers
+**CO Mapping Justification:**
+- **CO1:** Addressed by explaining and using the Linux shell environment and basic command-line utilities to interact with a Unix-based operating system.
 
-### Pre-Lab / Observation Questions
+## Pre-Lab / Observation Questions
 
-**1. What is a shell? How is it different from the Linux kernel?**
-- The **shell** (e.g., Bash) is a command-line interpreter that accepts user commands, interprets them, and passes them to the operating system for execution.
-- The **kernel** is the core of the operating system that directly manages hardware resources (CPU, memory, storage, devices), processes, and filesystems.
-- **Key difference:** The shell acts as the user interface layer on top of the OS, while the kernel runs underneath it and actually executes system operations on hardware.
+### Q1. What is a shell? How is it different from the Linux kernel?
+- A **shell** (e.g., Bash) is a command-line interpreter that takes commands from the user, interprets them, and sends requests to the operating system.
+- The **kernel** is the core of the OS that directly manages hardware resources (CPU, memory, storage), processes, and filesystems.
+- The shell provides the user interface layer, while the kernel runs underneath and actually performs the system operations.
 
-**2. What is the purpose of the `pwd` command?**
-- `pwd` (*Print Working Directory*) displays the full absolute path of the directory you are currently in (for example, `/root` or `/home/user/NSECIT401P/Practical01`).
+### Q2. What is the purpose of the `pwd` command?
+`pwd` (*Print Working Directory*) displays the full absolute path of the directory you are currently working in (e.g., `/root`).
 
-**3. Differentiate between an absolute path and a relative path.**
+### Q3. Differentiate between an absolute path and a relative path.
+- **Absolute path:** Starts from the root directory (`/`) and identifies the exact location regardless of your current directory (e.g., `/root/NSECIT401P/Practical01/introduction.txt`).
+- **Relative path:** Starts from the current working directory and depends on where you are located (e.g., `Practical01/introduction.txt` or `..`).
 
-| Aspect | Absolute Path | Relative Path |
-|---|---|---|
-| **Starting point** | Always starts from the root directory (`/`) | Starts from the current working directory |
-| **Example** | `/root/NSECIT401P/Practical01/introduction.txt` | `Practical01/introduction.txt` or `../` |
-| **Dependency** | Works the same regardless of current directory | Changes depending on where you currently are |
+### Q4. What is the use of the `ls -l` command?
+`ls -l` displays directory contents in **long (detailed) format**, including file type and permissions, link count, owner, group, file size in bytes, last modified timestamp, and filename.
 
-**4. What is the use of the `ls -l` command?**
-- `ls -l` lists directory contents in **long (detailed) format**, showing file type and permissions, link count, owner, group, file size in bytes, last modified date/time, and filename.
+## Post-Lab Questions
 
-### Post-Lab Questions
+### Q1. Which command displays hidden files?
+`ls -a` displays all files including hidden files (dotfiles beginning with `.`, such as `.bashrc` and `.profile`). Use `ls -la` to view hidden files with full details.
 
-**1. Which command displays hidden files?**
-- `ls -a` displays all files including hidden files (dotfiles starting with `.`, such as `.bashrc` and `.profile`). Using `ls -la` shows hidden files together with their detailed attributes.
+### Q2. What is the difference between `cp` and `mv`?
+- **`cp` (copy):** Creates a duplicate copy of a file or directory while keeping the original intact.
+- **`mv` (move/rename):** Moves a file or directory to a new location or renames it, so the original path no longer exists.
 
-**2. What is the difference between `cp` and `mv`?**
-- **`cp` (copy):** Duplicates a file or directory to a new location/name while keeping the original intact.
-- **`mv` (move/rename):** Moves a file or directory to a new location or renames it; the original path no longer exists afterward.
-
-**3. Why should students practise file deletion only inside a dedicated directory?**
-- Because `rm` permanently deletes files from the Linux filesystem without sending them to a Recycle Bin/Trash. Working inside a separate practice directory prevents accidental deletion of important personal files or critical system files.
+### Q3. Why should students practise file deletion only inside a dedicated directory?
+Because `rm` deletes files permanently without moving them to a Recycle Bin or Trash. Practising inside a dedicated directory prevents accidental loss of important personal or system files.
