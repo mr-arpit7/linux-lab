@@ -1,5 +1,9 @@
 # Practical XX: <Title>
 
+| Module | Mapped CO(s) | Difficulty |
+|---|---|---|
+| Module X – <Module Name> | COX | Basic / Intermediate |
+
 ## Aim
 Briefly state the objective of this practical.
 
@@ -19,6 +23,18 @@ Briefly state the objective of this practical.
 
 ![Practical XX Output](./assets/output.png)
 
-## Key Takeaways
-- Bullet point 1
-- Bullet point 2
+## Observation
+- Summarize what happened during execution and whether it matched expected results.
+
+## Conclusion
+One or two lines describing the skill achieved.
+
+## Discussion Questions & Answers
+
+### Pre-Lab / Observation Questions
+**1. Question here?**
+- Answer here.
+
+### Post-Lab Questions
+**1. Question here?**
+- Answer here.

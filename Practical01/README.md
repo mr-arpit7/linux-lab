@@ -1,7 +1,11 @@
-# Practical 01: Basic Linux Commands & File Operations
+# Practical 01: Pre-Lab: Explore the Linux Environment and Basic Commands
+
+| Module | Mapped CO(s) | Difficulty |
+|---|---|---|
+| Module I – Linux Ecosystem & Command Line Proficiency | CO1 | Basic |
 
 ## Aim
-To practice fundamental Linux/Unix shell commands for inspecting the system environment, navigating directories, and creating, viewing, copying, renaming, and deleting files.
+To become familiar with the Linux terminal, shell environment, filesystem navigation, and essential commands for creating and managing files and directories.
 
 ## Commands Used
 
@@ -74,7 +78,47 @@ root@localhost:~/NSECIT401P#
 
 ![Practical 01 Output](./assets/output.png)
 
-## Key Takeaways
-- Commands like `pwd`, `whoami`, `date`, and `uname -a` provide quick context about the active shell session and system.
-- `ls -la` reveals hidden dotfiles (such as `.bashrc` and `.profile`) along with permissions, ownership, size, and timestamps.
-- Core file management workflows can be completed directly from the terminal using `mkdir`, `cd`, `touch`, output redirection (`>`), `cat`, `cp`, `mv`, and `rm`.
+## Observation
+- System and user details were displayed successfully: current directory `/root`, user `root`, date/time `Thu Dec 17 06:26:57 UTC 2026`, and kernel `6.17.0-PRoot-Distro aarch64 GNU/Linux`.
+- Running `ls` and `ls -lq` returned no visible files in `/root`, whereas `ls -la` displayed hidden dotfiles (`.bashrc` and `.profile`) along with their permissions, ownership, sizes, and timestamps.
+- Inside `~/NSECIT401P/Practical01`, `introduction.txt` was created, populated with `"Linux shell scripting laboratory"`, verified with `cat`, copied to `introduction_backup.txt`, and renamed to `copy_of_introduction.txt`.
+- `ls -l` confirmed both files existed with identical 33-byte size and permissions `-rw-r--r--`.
+- `copy_of_introduction.txt` was deleted with `rm`, and `cd ..` returned to `~/NSECIT401P`. All outputs matched the expected behaviour from the lab manual.
+
+## Conclusion
+Successfully explored the Linux shell environment, system information utilities, and filesystem navigation commands. Gained hands-on experience creating, viewing, copying, renaming, and safely removing files and directories inside a dedicated practice folder (`CO1` achieved).
+
+## Discussion Questions & Answers
+
+### Pre-Lab / Observation Questions
+
+**1. What is a shell? How is it different from the Linux kernel?**
+- The **shell** (e.g., Bash) is a command-line interpreter that accepts user commands, interprets them, and passes them to the operating system for execution.
+- The **kernel** is the core of the operating system that directly manages hardware resources (CPU, memory, storage, devices), processes, and filesystems.
+- **Key difference:** The shell acts as the user interface layer on top of the OS, while the kernel runs underneath it and actually executes system operations on hardware.
+
+**2. What is the purpose of the `pwd` command?**
+- `pwd` (*Print Working Directory*) displays the full absolute path of the directory you are currently in (for example, `/root` or `/home/user/NSECIT401P/Practical01`).
+
+**3. Differentiate between an absolute path and a relative path.**
+
+| Aspect | Absolute Path | Relative Path |
+|---|---|---|
+| **Starting point** | Always starts from the root directory (`/`) | Starts from the current working directory |
+| **Example** | `/root/NSECIT401P/Practical01/introduction.txt` | `Practical01/introduction.txt` or `../` |
+| **Dependency** | Works the same regardless of current directory | Changes depending on where you currently are |
+
+**4. What is the use of the `ls -l` command?**
+- `ls -l` lists directory contents in **long (detailed) format**, showing file type and permissions, link count, owner, group, file size in bytes, last modified date/time, and filename.
+
+### Post-Lab Questions
+
+**1. Which command displays hidden files?**
+- `ls -a` displays all files including hidden files (dotfiles starting with `.`, such as `.bashrc` and `.profile`). Using `ls -la` shows hidden files together with their detailed attributes.
+
+**2. What is the difference between `cp` and `mv`?**
+- **`cp` (copy):** Duplicates a file or directory to a new location/name while keeping the original intact.
+- **`mv` (move/rename):** Moves a file or directory to a new location or renames it; the original path no longer exists afterward.
+
+**3. Why should students practise file deletion only inside a dedicated directory?**
+- Because `rm` permanently deletes files from the Linux filesystem without sending them to a Recycle Bin/Trash. Working inside a separate practice directory prevents accidental deletion of important personal files or critical system files.

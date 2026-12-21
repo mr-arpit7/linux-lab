@@ -4,12 +4,14 @@ Practical lab records and shell scripting exercises for **N-SECIT401P Linux/Unix
 
 - **Name:** Arpit Ninawe
 - **USN:** IT25007
+- **Programme:** Semester IV, B.Tech. Information Technology (2026–27)
+- **Institute:** S. B. Jain Institute of Technology, Management & Research, Nagpur
 
 ## Practicals Index
 
 | # | Practical Title | Folder | Status |
 |---|---|---|---|
-| 01 | Basic Linux Commands & File Operations | [Practical01](./Practical01/README.md) | Completed |
+| 01 | Pre-Lab: Explore the Linux Environment and Basic Commands | [Practical01](./Practical01/README.md) | Completed |
 
 ## Repository Structure
 
