@@ -12,6 +12,7 @@ Practical lab records and shell scripting exercises for **N-SECIT401P Linux/Unix
 | # | Practical Title | Folder | Status |
 |---|---|---|---|
 | 01 | Pre-Lab: Explore the Linux Environment and Basic Commands | [Practical01](./Practical01/README.md) | Completed |
+| 02 | Manage Files, Permissions, Processes and Basic User Information | [Practical02](./Practical02/README.md) | Completed |
 
 ## Repository Structure
 
