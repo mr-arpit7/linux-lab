@@ -13,6 +13,7 @@ Practical lab records and shell scripting exercises for **N-SECIT401P Linux/Unix
 |---|---|---|---|
 | 01 | Pre-Lab: Explore the Linux Environment and Basic Commands | [Practical01](./Practical01/README.md) | Completed |
 | 02 | Manage Files, Permissions, Processes and Basic User Information | [Practical02](./Practical02/README.md) | Completed |
+| 03 | Process Text Files Using grep, cut, sort, uniq, wc, Pipes and Redirection | [Practical03](./Practical03/README.md) | Completed |
 
 ## Repository Structure
 
