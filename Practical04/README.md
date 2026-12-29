@@ -4,7 +4,7 @@
 - **Module:** Module II – Text Processing & Data Manipulation Mastery
 - **Mapped CO:** CO2, CO3
 - **Difficulty:** Intermediate
-- **Environment:** Web Terminal Linux (`webterm`), Bash shell
+- **Environment:** Ubuntu Linux, Bash shell
 
 ## Aim
 To perform search, substitution, deletion, field processing, pattern scanning, and report generation using `sed` and `awk`.
@@ -96,17 +96,17 @@ cat server.log
 
 ## Terminal Output
 ```text
-user@webterm:~$ cd ~/NSECIT401P
-user@webterm:~/NSECIT401P$ mkdir -p Practical04
-user@webterm:~/NSECIT401P$ cd Practical04
-user@webterm:~/NSECIT401P/Practical04$ cat > server.log <<'EOF'
+arpit@ubuntu:~$ cd ~/NSECIT401P
+arpit@ubuntu:~/NSECIT401P$ mkdir -p Practical04
+arpit@ubuntu:~/NSECIT401P$ cd Practical04
+arpit@ubuntu:~/NSECIT401P/Practical04$ cat > server.log <<'EOF'
 > 2026-12-01 INFO Login successful for user1
 > 2026-12-01 ERROR Disk space low on serverA
 > 2026-12-02 INFO Backup completed
 > 2026-12-02 WARNING High memory usage
 > 2026-12-03 ERROR Application failed to start
 > EOF
-user@webterm:~/NSECIT401P/Practical04$ cat > marks.csv <<'EOF'
+arpit@ubuntu:~/NSECIT401P/Practical04$ cat > marks.csv <<'EOF'
 > Roll,Name,Department,Marks
 > 1,Asha,IT,82
 > 2,Rohan,HR,68
@@ -114,56 +114,56 @@ user@webterm:~/NSECIT401P/Practical04$ cat > marks.csv <<'EOF'
 > 4,Arjun,Sales,74
 > 5,Neha,IT,56
 > EOF
-user@webterm:~/NSECIT401P/Practical04$ sed -n '/ERROR/p' server.log
+arpit@ubuntu:~/NSECIT401P/Practical04$ sed -n '/ERROR/p' server.log
 2026-12-01 ERROR Disk space low on serverA
 2026-12-03 ERROR Application failed to start
-user@webterm:~/NSECIT401P/Practical04$ sed 's/INFO/INFORMATION/g' server.log
+arpit@ubuntu:~/NSECIT401P/Practical04$ sed 's/INFO/INFORMATION/g' server.log
 2026-12-01 INFORMATION Login successful for user1
 2026-12-01 ERROR Disk space low on serverA
 2026-12-02 INFORMATION Backup completed
 2026-12-02 WARNING High memory usage
 2026-12-03 ERROR Application failed to start
-user@webterm:~/NSECIT401P/Practical04$ sed '/WARNING/d' server.log
+arpit@ubuntu:~/NSECIT401P/Practical04$ sed '/WARNING/d' server.log
 2026-12-01 INFO Login successful for user1
 2026-12-01 ERROR Disk space low on serverA
 2026-12-02 INFO Backup completed
 2026-12-03 ERROR Application failed to start
-user@webterm:~/NSECIT401P/Practical04$ awk -F',' 'NR>1 {print $2, $4}' marks.csv
+arpit@ubuntu:~/NSECIT401P/Practical04$ awk -F',' 'NR>1 {print $2, $4}' marks.csv
 Asha 82
 Rohan 68
 Meera 91
 Arjun 74
 Neha 56
-user@webterm:~/NSECIT401P/Practical04$ awk -F',' 'NR>1 && $3=="IT" {print $2, $4}' marks.csv
+arpit@ubuntu:~/NSECIT401P/Practical04$ awk -F',' 'NR>1 && $3=="IT" {print $2, $4}' marks.csv
 Asha 82
 Meera 91
 Neha 56
-user@webterm:~/NSECIT401P/Practical04$ awk -F',' 'NR>1 {sum += $4; count++} END {
+arpit@ubuntu:~/NSECIT401P/Practical04$ awk -F',' 'NR>1 {sum += $4; count++} END {
 >   if (count > 0) print "Average marks:", sum/count
 > }' marks.csv
 Average marks: 74.2
-user@webterm:~/NSECIT401P/Practical04$ awk '/ERROR/ {count++} END {print "Error count:", count}' server.log
+arpit@ubuntu:~/NSECIT401P/Practical04$ awk '/ERROR/ {count++} END {print "Error count:", count}' server.log
 Error count: 2
-user@webterm:~/NSECIT401P/Practical04$ {
+arpit@ubuntu:~/NSECIT401P/Practical04$ {
 >   echo "IT Department Marks Report"
 >   awk -F',' 'NR>1 && $3=="IT" {print $2, $4}' marks.csv
 > } > it_report.txt
-user@webterm:~/NSECIT401P/Practical04$ cat it_report.txt
+arpit@ubuntu:~/NSECIT401P/Practical04$ cat it_report.txt
 IT Department Marks Report
 Asha 82
 Meera 91
 Neha 56
-user@webterm:~/NSECIT401P/Practical04$ cat server.log
+arpit@ubuntu:~/NSECIT401P/Practical04$ cat server.log
 2026-12-01 INFO Login successful for user1
 2026-12-01 ERROR Disk space low on serverA
 2026-12-02 INFO Backup completed
 2026-12-02 WARNING High memory usage
 2026-12-03 ERROR Application failed to start
-user@webterm:~/NSECIT401P/Practical04$
+arpit@ubuntu:~/NSECIT401P/Practical04$
 ```
 
 ## Environment Note
-Executed in a Linux web terminal (`user@webterm`) using the Bash shell. Because `sed` was run without the `-i` (in-place) option, `server.log` stayed intact after substitution and deletion commands.
+Executed in an Ubuntu Linux environment (`arpit@ubuntu`) using the Bash shell. Because `sed` was run without the `-i` (in-place) option, `server.log` stayed intact after substitution and deletion commands.
 
 ## Output Screenshots
 ![Practical 04 Output Part 1](./assets/output-1.png)

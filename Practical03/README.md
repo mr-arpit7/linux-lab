@@ -4,7 +4,7 @@
 - **Module:** Module II – Text Processing & Data Manipulation Mastery
 - **Mapped CO:** CO2
 - **Difficulty:** Basic
-- **Environment:** Web Terminal Linux (`webterm`), Bash shell
+- **Environment:** Ubuntu Linux, Bash shell
 
 ## Aim
 To filter, extract, sort, count, and analyse text data using Linux text-processing utilities, pipes, and input/output redirection.
@@ -81,11 +81,11 @@ cat it_employees.txt
 
 ## Terminal Output
 ```text
-user@webterm:~$ mkdir NSECIT401P
-user@webterm:~$ cd ~/NSECIT401P
-user@webterm:~/NSECIT401P$ mkdir -p Practical03
-user@webterm:~/NSECIT401P$ cd Practical03
-user@webterm:~/NSECIT401P/Practical03$ cat > employees.txt <<'EOF'
+arpit@ubuntu:~$ mkdir NSECIT401P
+arpit@ubuntu:~$ cd ~/NSECIT401P
+arpit@ubuntu:~/NSECIT401P$ mkdir -p Practical03
+arpit@ubuntu:~/NSECIT401P$ cd Practical03
+arpit@ubuntu:~/NSECIT401P/Practical03$ cat > employees.txt <<'EOF'
 > E101,Asha,IT,45000
 > E102,Rohan,HR,38000
 > E103,Meera,IT,52000
@@ -94,12 +94,12 @@ user@webterm:~/NSECIT401P/Practical03$ cat > employees.txt <<'EOF'
 > E106,Kabir,HR,39000
 > E107,Meera,IT,52000
 > EOF
-user@webterm:~/NSECIT401P/Practical03$ grep ',IT,' employees.txt
+arpit@ubuntu:~/NSECIT401P/Practical03$ grep ',IT,' employees.txt
 E101,Asha,IT,45000
 E103,Meera,IT,52000
 E105,Neha,IT,48000
 E107,Meera,IT,52000
-user@webterm:~/NSECIT401P/Practical03$ cut -d',' -f2 employees.txt
+arpit@ubuntu:~/NSECIT401P/Practical03$ cut -d',' -f2 employees.txt
 Asha
 Rohan
 Meera
@@ -107,7 +107,7 @@ Arjun
 Neha
 Kabir
 Meera
-user@webterm:~/NSECIT401P/Practical03$ cut -d',' -f2,3 employees.txt
+arpit@ubuntu:~/NSECIT401P/Practical03$ cut -d',' -f2,3 employees.txt
 Asha,IT
 Rohan,HR
 Meera,IT
@@ -115,7 +115,7 @@ Arjun,Sales
 Neha,IT
 Kabir,HR
 Meera,IT
-user@webterm:~/NSECIT401P/Practical03$ sort -t',' -k2 employees.txt
+arpit@ubuntu:~/NSECIT401P/Practical03$ sort -t',' -k2 employees.txt
 E104,Arjun,Sales,41000
 E101,Asha,IT,45000
 E106,Kabir,HR,39000
@@ -123,31 +123,31 @@ E103,Meera,IT,52000
 E107,Meera,IT,52000
 E105,Neha,IT,48000
 E102,Rohan,HR,38000
-user@webterm:~/NSECIT401P/Practical03$ cut -d',' -f3 employees.txt | sort | uniq
+arpit@ubuntu:~/NSECIT401P/Practical03$ cut -d',' -f3 employees.txt | sort | uniq
 HR
 IT
 Sales
-user@webterm:~/NSECIT401P/Practical03$ cut -d',' -f3 employees.txt | sort | uniq -c
+arpit@ubuntu:~/NSECIT401P/Practical03$ cut -d',' -f3 employees.txt | sort | uniq -c
       2 HR
       4 IT
       1 Sales
-user@webterm:~/NSECIT401P/Practical03$ wc -l employees.txt
+arpit@ubuntu:~/NSECIT401P/Practical03$ wc -l employees.txt
 7 employees.txt
-user@webterm:~/NSECIT401P/Practical03$ wc -w employees.txt
+arpit@ubuntu:~/NSECIT401P/Practical03$ wc -w employees.txt
 7 employees.txt
-user@webterm:~/NSECIT401P/Practical03$ wc -c employees.txt
+arpit@ubuntu:~/NSECIT401P/Practical03$ wc -c employees.txt
 141 employees.txt
-user@webterm:~/NSECIT401P/Practical03$ grep ',IT,' employees.txt | cut -d',' -f2 > it_employees.txt
-user@webterm:~/NSECIT401P/Practical03$ cat it_employees.txt
+arpit@ubuntu:~/NSECIT401P/Practical03$ grep ',IT,' employees.txt | cut -d',' -f2 > it_employees.txt
+arpit@ubuntu:~/NSECIT401P/Practical03$ cat it_employees.txt
 Asha
 Meera
 Neha
 Meera
-user@webterm:~/NSECIT401P/Practical03$
+arpit@ubuntu:~/NSECIT401P/Practical03$
 ```
 
 ## Environment Note
-Executed in a Linux web terminal (`user@webterm`) using the Bash shell. Notice that `wc -w` reports `7` because fields are separated by commas rather than whitespace, so each record is treated as a single word token.
+Executed in an Ubuntu Linux environment (`arpit@ubuntu`) using the Bash shell. Notice that `wc -w` reports `7` because fields are separated by commas rather than whitespace, so each record is treated as a single word token.
 
 ## Output Screenshots
 ![Practical 03 Output Part 1](./assets/output-1.png)
