@@ -150,7 +150,8 @@ user@webterm:~/NSECIT401P/Practical03$
 Executed in a Linux web terminal (`user@webterm`) using the Bash shell. Notice that `wc -w` reports `7` because fields are separated by commas rather than whitespace, so each record is treated as a single word token.
 
 ## Output Screenshots
-![Practical 03 Output](./assets/output.png)
+![Practical 03 Output Part 1](./assets/output-1.png)
+![Practical 03 Output Part 2](./assets/output-2.png)
 
 ## Conclusion
 Successfully filtered, extracted, sorted, counted, and analysed structured CSV-like text data using `grep`, `cut`, `sort`, `uniq`, and `wc`, and combined them via pipes (`|`) and output redirection (`>`) to generate a filtered report (`it_employees.txt`).

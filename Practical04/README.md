@@ -166,7 +166,8 @@ user@webterm:~/NSECIT401P/Practical04$
 Executed in a Linux web terminal (`user@webterm`) using the Bash shell. Because `sed` was run without the `-i` (in-place) option, `server.log` stayed intact after substitution and deletion commands.
 
 ## Output Screenshots
-![Practical 04 Output](./assets/output.png)
+![Practical 04 Output Part 1](./assets/output-1.png)
+![Practical 04 Output Part 2](./assets/output-2.png)
 
 ## Conclusion
 Successfully used `sed` for stream filtering, text substitution, and line deletion, and used `awk` for delimiter-based field extraction, conditional pattern matching, arithmetic aggregation (average marks `74.2`), error counting (`2`), and generating a structured report (`it_report.txt`) without altering the original source files.

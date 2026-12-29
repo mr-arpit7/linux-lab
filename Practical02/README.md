@@ -126,7 +126,8 @@ root@localhost:~/NSECIT401P/Practical02#
 Executed in a PRoot-Distro ARM64 Linux environment using the Bash shell. Optional Docker inspection commands (`docker --version`, `docker ps`, `docker images`) apply only when Docker is installed and permitted by faculty.
 
 ## Output Screenshots
-![Practical 02 Output](./assets/output.png)
+![Practical 02 Output Part 1](./assets/output-1.png)
+![Practical 02 Output Part 2](./assets/output-2.png)
 
 ## Conclusion
 Successfully inspected and modified Linux file permissions using both symbolic and numeric `chmod`, examined user and group information (`whoami`, `id`, `groups`), monitored processes (`ps`, `ps -ef`, `top`), and safely started and terminated a background process using its PID.
